@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nur für den Start; das eigentliche Design kommt aus Compose -->
+    <style name="Theme.HuTubeTV" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/splash_bg</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+    <color name="splash_bg">#050309</color>
+    <color name="ic_neon_bg">#030215</color>
+</resources>
