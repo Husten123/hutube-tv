@@ -1,8 +1,10 @@
-# HuTube TV
+# HuPlay TV
 
 YouTube für den Fernseher – als eigene App (APK) für Android TV, Google TV und Fire TV.
-Kein Server, kein Docker, keine Werbung. Basis ist die Handy-App **HuTube**,
+Kein Server, kein Docker, keine Werbung. Basis ist die Handy-App **HuPlay** (früher HuTube),
 die Funktionsliste ist an **TubeHaus** angelehnt.
+
+> Früher „HuTube TV“. Paketname (de.hutube.tv) und Repo bleiben gleich, damit Updates sich über die alte Version installieren.
 
 ## Funktionen
 
@@ -20,7 +22,7 @@ die Funktionsliste ist an **TubeHaus** angelehnt.
 | Blocker | Keine Werbung, SponsorBlock (Kategorien einzeln wählbar, automatisch oder mit Hinweis), Dislike-Zahlen (Return YouTube Dislike) |
 | Shorts | Ein-/ausschaltbar; eigener Bereich, Hoch/Runter blättert |
 | Links | YouTube-Links und Zeitmarken aus Beschreibungen öffnen in der App; andere Weblinks werden ignoriert. YouTube-Links aus anderen Apps können geteilt werden |
-| Designs | Neon (wie HuTube) und „Schlicht dunkel“ |
+| Designs | Neon und Klassisch in den HuPlay-Farben (Blau) |
 
 ## Bedienung im Player
 

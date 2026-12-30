@@ -24,7 +24,7 @@ data class ShelfPage(val shelves: List<Shelf>, val continuation: String?)
 
 /**
  * Liest Videos, Kanäle und Playlists aus YouTube-Antworten.
- * Unterstützt das TV-Layout (tileRenderer, Regale) und – aus HuTube übernommen –
+ * Unterstützt das TV-Layout (tileRenderer, Regale) und – aus HuPlay übernommen –
  * die Web-Layouts (videoRenderer, lockupViewModel …).
  * Werbung (adSlotRenderer usw.) wird übergangen – das ist der Werbeblocker.
  */

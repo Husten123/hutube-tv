@@ -12,7 +12,7 @@ class HttpStatusException(val code: Int) : IOException("HTTP $code")
 
 /**
  * Lädt einen Byte-Bereich einer Stream-URL – bei YouTube-Servern so, wie es die
- * YouTube-Clients tun (POST mit "range"-Parameter; aus HuTube übernommen).
+ * YouTube-Clients tun (POST mit "range"-Parameter; aus HuPlay übernommen).
  * Andere Server (Piped/Invidious) bekommen einen normalen Range-Request.
  */
 object YtHttp {

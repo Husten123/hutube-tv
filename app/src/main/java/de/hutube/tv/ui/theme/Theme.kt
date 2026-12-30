@@ -25,35 +25,29 @@ data class Palette(
     val text: Color,
     val textSoft: Color,
     val line: Color,
-    /** Neon: markierte Elemente glühen */
-    val glow: Boolean,
-) {
-    val accentBrush: Brush get() = Brush.verticalGradient(listOf(accentBright, accent))
-}
-
-/** Neon – wie in HuTube: fast schwarzer Grund, Neonrot mit Glühen. */
+    /** Neon – wie das HuPlay-Neon-Icon: fast schwarzes Nachtblau, leuchtendes Blau mit Glühen. */
 val NeonPalette = Palette(
-    bg = Color(0xFF050309),
-    surface = Color(0xFF0E0811),
-    surfaceHigh = Color(0xFF1B0F18),
-    accent = Color(0xFFFF1F3D),
-    accentBright = Color(0xFFFF4A63),
-    text = Color(0xFFF7F3F6),
-    textSoft = Color(0xFFB8ACB6),
-    line = Color(0xFF3B1621),
+    bg = Color(0xFF03050F),
+    surface = Color(0xFF070A18),
+    surfaceHigh = Color(0xFF121736),
+    accent = Color(0xFF2F7BFF),
+    accentBright = Color(0xFF4FC3FF),
+    text = Color(0xFFF3F5FF),
+    textSoft = Color(0xFFA9B0D6),
+    line = Color(0xFF1D2552),
     glow = true,
 )
 
-/** Schlicht dunkel – ruhig, ohne Glühen. */
+/** Klassisch – wie das HuPlay-Icon: dunkles Anthrazit mit kräftigem Blau, ohne Glühen. */
 val DarkPalette = Palette(
-    bg = Color(0xFF111214),
-    surface = Color(0xFF1C1D21),
-    surfaceHigh = Color(0xFF2A2C31),
-    accent = Color(0xFFE53935),
-    accentBright = Color(0xFFFF6659),
-    text = Color(0xFFF1F1F1),
-    textSoft = Color(0xFFA9ABB0),
-    line = Color(0xFF34363C),
+    bg = Color(0xFF10171E),
+    surface = Color(0xFF18212B),
+    surfaceHigh = Color(0xFF243039),
+    accent = Color(0xFF2F7BFF),
+    accentBright = Color(0xFF6FA2FF),
+    text = Color(0xFFF0F4FA),
+    textSoft = Color(0xFF9AA8B6),
+    line = Color(0xFF2E3B47),
     glow = false,
 )
 
@@ -74,7 +68,7 @@ private val TvTypography = Typography(
 )
 
 @Composable
-fun HuTubeTheme(choice: ThemeChoice, content: @Composable () -> Unit) {
+fun HuPlayTheme(choice: ThemeChoice, content: @Composable () -> Unit) {
     val p = if (choice == ThemeChoice.NEON) NeonPalette else DarkPalette
     val scheme = darkColorScheme(
         primary = p.accent,

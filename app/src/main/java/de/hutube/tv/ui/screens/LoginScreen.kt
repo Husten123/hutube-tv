@@ -119,7 +119,7 @@ fun LoginScreen() {
             Step("3", "Gib den Code rechts ein und bestätige.")
             Spacer(Modifier.height(28.dp))
             Text(
-                "HuTube TV bekommt dabei nur einen Zugangsschlüssel – dein Passwort sieht die App nie.",
+                "HuPlay TV bekommt dabei nur einen Zugangsschlüssel – dein Passwort sieht die App nie.",
                 color = p.textSoft, style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(Modifier.height(24.dp))

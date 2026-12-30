@@ -24,7 +24,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG=$(gh api repos/TeamNewPipe/NewPipeExtractor/releases/latest --jq .tag_name)
-          CUR=$(grep '^newpipe-extractor = ' gradle/libs.versions.toml | cut -d'"' -f2)
+          CUR=$(grep -m1 '^newpipe-extractor = "' gradle/libs.versions.toml | cut -d'"' -f2)
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "cur=$CUR" >> "$GITHUB_OUTPUT"
           echo "Aktuell: $CUR, neueste: $TAG"

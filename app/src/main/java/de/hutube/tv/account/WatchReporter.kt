@@ -18,7 +18,7 @@ import kotlin.random.Random
  * Meldet angeschaute Videos an YouTube (Verlauf + Wiedergabezeit), damit Verlauf,
  * "Weiterschauen" und Empfehlungen im echten Konto stimmen – auch auf dem Handy.
  * Abschaltbar in den Einstellungen ("Verlauf an YouTube senden").
- * Aus HuTube übernommen, angepasst an die TV-Anmeldung.
+ * Aus HuPlay übernommen, angepasst an die TV-Anmeldung.
  */
 object WatchReporter {
     private const val TAG = "WatchReporter"

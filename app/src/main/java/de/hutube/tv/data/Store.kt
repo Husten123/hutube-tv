@@ -19,7 +19,7 @@ import java.io.File
 
 /**
  * Einfacher Datenspeicher: alles liegt in einer JSON-Datei im App-Speicher
- * (übernommen aus HuTube, ohne Downloads und Datenzähler).
+ * (übernommen aus HuPlay, ohne Downloads und Datenzähler).
  */
 object Store {
     private const val TAG = "Store"

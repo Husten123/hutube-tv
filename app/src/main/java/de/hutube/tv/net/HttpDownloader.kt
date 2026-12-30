@@ -7,7 +7,7 @@ import org.schabi.newpipe.extractor.downloader.Request
 import org.schabi.newpipe.extractor.downloader.Response
 import org.schabi.newpipe.extractor.exceptions.ReCaptchaException
 
-/** Verbindet NewPipe Extractor mit OkHttp (aus HuTube übernommen). */
+/** Verbindet NewPipe Extractor mit OkHttp (aus HuPlay übernommen). */
 class HttpDownloader : Downloader() {
 
     override fun execute(request: Request): Response {

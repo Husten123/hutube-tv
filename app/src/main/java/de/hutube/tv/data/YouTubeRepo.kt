@@ -32,7 +32,7 @@ data class ChannelPage(
     val tabs: List<ChannelTab>,
 )
 
-/** Zugriffe ohne Anmeldung laufen über NewPipe Extractor (aus HuTube übernommen). */
+/** Zugriffe ohne Anmeldung laufen über NewPipe Extractor (aus HuPlay übernommen). */
 object YouTubeRepo {
     private val yt get() = ServiceList.YouTube
     private const val INFO_TTL_MS = 3 * 60 * 60 * 1000L // Stream-URLs laufen nach ~6 h ab

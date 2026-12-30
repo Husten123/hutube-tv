@@ -45,12 +45,19 @@ object Updater {
     private fun codeFromTag(tag: String): Int =
         Regex("(\\d+)\\D*$").find(tag)?.groupValues?.get(1)?.toIntOrNull() ?: 0
 
+    @Volatile private var lastCheckAt = 0L
+
+    /** Prüft nur, wenn die letzte Prüfung länger als [maxAgeMs] her ist (Fernseher bleiben oft tagelang an). */
+    suspend fun checkIfDue(maxAgeMs: Long = 6 * 60 * 60 * 1000L): UpdateInfo? =
+        if (System.currentTimeMillis() - lastCheckAt < maxAgeMs) _available.value else check()
+
     /** Prüft auf eine neuere Version. Gibt sie zurück (oder null). */
     suspend fun check(): UpdateInfo? = withContext(Dispatchers.IO) {
+        lastCheckAt = System.currentTimeMillis()
         val req = Request.Builder()
             .url("https://api.github.com/repos/${BuildConfig.GITHUB_REPO}/releases/latest")
             .header("Accept", "application/vnd.github+json")
-            .header("User-Agent", "HuTubeTV")
+            .header("User-Agent", "HuPlayTV")
             .build()
         val info = Net.client.newCall(req).execute().use { r ->
             if (!r.isSuccessful) throw IOException("GitHub: HTTP ${r.code}")
@@ -86,8 +93,8 @@ object Updater {
             val file = withContext(Dispatchers.IO) {
                 val dir = File(context.cacheDir, "updates").apply { mkdirs() }
                 dir.listFiles()?.forEach { it.delete() }
-                val out = File(dir, "HuTubeTV-${info.versionName}.apk")
-                val req = Request.Builder().url(info.apkUrl).header("User-Agent", "HuTubeTV").build()
+                val out = File(dir, "HuPlayTV-${info.versionName}.apk")
+                val req = Request.Builder().url(info.apkUrl).header("User-Agent", "HuPlayTV").build()
                 Net.client.newCall(req).execute().use { r ->
                     if (!r.isSuccessful) throw IOException("Download: HTTP ${r.code}")
                     val total = r.body.contentLength()

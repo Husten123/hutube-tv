@@ -34,7 +34,7 @@ object Dislikes {
         runCatching {
             val req = Request.Builder()
                 .url("https://returnyoutubedislikeapi.com/votes?videoId=$videoId")
-                .header("User-Agent", "HuTubeTV")
+                .header("User-Agent", "HuPlayTV")
                 .build()
             Net.client.newCall(req).execute().use { r ->
                 if (!r.isSuccessful) return@use null

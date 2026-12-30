@@ -27,19 +27,19 @@ jobs:
           ./gradlew assembleRelease --stacktrace
 
       - name: APK umbenennen
-        run: cp app/build/outputs/apk/release/app-release.apk HuTubeTV-1.0.${{ github.run_number }}.apk
+        run: cp app/build/outputs/apk/release/app-release.apk HuPlayTV-1.0.${{ github.run_number }}.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: HuTubeTV-apk
-          path: HuTubeTV-*.apk
+          name: HuPlayTV-apk
+          path: HuPlayTV-*.apk
 
       # Jede neue Version wird als Release veröffentlicht – daher holt sich die App ihre Updates.
       - name: Release veröffentlichen
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: HuTube TV 1.0.${{ github.run_number }}
+          name: HuPlay TV 1.0.${{ github.run_number }}
           body: ${{ github.event.head_commit.message }}
-          files: HuTubeTV-*.apk
+          files: HuPlayTV-*.apk
           make_latest: true

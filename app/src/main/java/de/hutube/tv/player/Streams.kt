@@ -69,7 +69,7 @@ data class StreamSet(
 
 data class Selection(val video: VStream?, val audio: AStream?, val height: Int)
 
-/** Sucht passende Spuren aus (aus HuTube übernommen und fürs TV angepasst). */
+/** Sucht passende Spuren aus (aus HuPlay übernommen und fürs TV angepasst). */
 object StreamSelector {
 
     private val decoderCache = HashMap<String, Boolean>()

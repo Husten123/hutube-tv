@@ -46,7 +46,7 @@ fun HomeScreen(actions: ItemActions) {
     ) {
         item {
             Column {
-                ScreenTitle(if (profile != null) "Startseite" else "Willkommen bei HuTube TV")
+                ScreenTitle(if (profile != null) "Startseite" else "Willkommen bei HuPlay TV")
                 if (cfg.message.isNotBlank()) Message(cfg.message)
             }
         }

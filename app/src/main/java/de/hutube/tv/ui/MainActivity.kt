@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import de.hutube.tv.account.AccountRepo
 import de.hutube.tv.account.Profiles
+import de.hutube.tv.config.Updater
 import de.hutube.tv.data.ChannelRef
 import de.hutube.tv.data.PlaylistRef
 import de.hutube.tv.data.Store
@@ -55,7 +56,7 @@ import de.hutube.tv.ui.screens.ShortsScreen
 import de.hutube.tv.ui.screens.SideMenu
 import de.hutube.tv.ui.screens.SubscriptionsScreen
 import de.hutube.tv.ui.screens.UpdateDialog
-import de.hutube.tv.ui.theme.HuTubeTheme
+import de.hutube.tv.ui.theme.HuPlayTheme
 import de.hutube.tv.ui.theme.LocalPalette
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -82,6 +83,12 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handleIntent(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Auch wenn die App lange im Hintergrund war: regelmäßig nach Updates schauen
+        if (Store.settings.autoUpdateCheck) lifecycleScope.launch { runCatching { Updater.checkIfDue() } }
     }
 
     override fun onStop() {
@@ -122,7 +129,7 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun Root() {
         val settings by Store.data.collectAsState()
-        HuTubeTheme(settings.settings.theme) {
+        HuPlayTheme(settings.settings.theme) {
             val p = LocalPalette.current
             var menuFor by remember { mutableStateOf<VideoRef?>(null) }
             val actions = remember {

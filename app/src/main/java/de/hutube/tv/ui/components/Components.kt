@@ -346,7 +346,7 @@ fun PlaylistCard(
     val p = LocalPalette.current
     Column(modifier.width(width)) {
         Box {
-            // Stapel-Effekt wie in HuTube
+            // Stapel-Effekt wie in HuPlay
             Box(
                 Modifier.padding(horizontal = 14.dp).fillMaxWidth().height(8.dp)
                     .clip(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp))

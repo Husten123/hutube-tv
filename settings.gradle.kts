@@ -16,5 +16,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "HuTubeTV"
+rootProject.name = "HuPlayTV"
 include(":app")

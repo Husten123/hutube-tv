@@ -192,7 +192,7 @@ fun SettingsScreen() {
                 scope.launch {
                     Toasts.show("Suche nach Updates …")
                     runCatching { Updater.check() }
-                        .onSuccess { if (it == null) Toasts.show("HuTube TV ist aktuell.") else Store.update { d -> d.copy(skippedUpdate = 0) } }
+                        .onSuccess { if (it == null) Toasts.show("HuPlay TV ist aktuell.") else Store.update { d -> d.copy(skippedUpdate = 0) } }
                         .onFailure { Toasts.show("Update-Prüfung fehlgeschlagen: ${it.message ?: ""}") }
                 }
             }

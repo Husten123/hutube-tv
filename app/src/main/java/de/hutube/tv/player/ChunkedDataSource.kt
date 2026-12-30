@@ -13,7 +13,7 @@ import java.io.InputStream
 /**
  * ExoPlayer-Datenquelle, die eine Stream-Datei in Stücken (je 2 MB) lädt.
  * YouTube-Server liefern große Bereiche nur gedrosselt; viele kleine Anfragen
- * sind deutlich schneller (gleiches Prinzip wie in HuTube und NewPipe).
+ * sind deutlich schneller (gleiches Prinzip wie in HuPlay und NewPipe).
  */
 @OptIn(UnstableApi::class)
 class ChunkedDataSource : BaseDataSource(/* isNetwork = */ true) {

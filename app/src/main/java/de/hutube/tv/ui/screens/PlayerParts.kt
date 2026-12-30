@@ -199,7 +199,7 @@ object DescLinks {
     private val PLAIN_URL = Regex("(?i)\\b(?:https?://|www\\.)[^\\s<>\"]+")
     private val TIMESTAMP = Regex("(?<![\\d:.])(?:(\\d{1,2}):)?(\\d{1,2}):(\\d{2})(?![\\d:])")
 
-    /** Aus HuTube übernommen: Link → Ziel. Andere Webseiten → null (werden ignoriert). */
+    /** Aus HuPlay übernommen: Link → Ziel. Andere Webseiten → null (werden ignoriert). */
     fun resolve(rawUrl: String, text: String, currentId: String?): DescLink? {
         var url = rawUrl.trim()
         if (url.startsWith("//")) url = "https:$url"

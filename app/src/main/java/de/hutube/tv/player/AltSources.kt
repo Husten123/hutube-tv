@@ -38,7 +38,7 @@ object AltSources {
         .build()
 
     private fun getJson(client: OkHttpClient, url: String): JsonElement {
-        val req = Request.Builder().url(url).header("User-Agent", "HuTubeTV").build()
+        val req = Request.Builder().url(url).header("User-Agent", "HuPlayTV").build()
         client.newCall(req).execute().use { r ->
             if (!r.isSuccessful) throw IOException("HTTP ${r.code}")
             return json.parseToJsonElement(r.body.string())

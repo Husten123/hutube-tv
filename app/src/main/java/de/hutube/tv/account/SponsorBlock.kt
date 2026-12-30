@@ -43,7 +43,7 @@ object SponsorBlock {
         val cats = URLEncoder.encode(CATEGORY_LABELS.keys.joinToString(",", "[", "]") { "\"$it\"" }, "UTF-8")
         val url = "https://sponsor.ajay.app/api/skipSegments/$hash?categories=$cats&actionTypes=%5B%22skip%22%5D"
         val list = runCatching {
-            Net.client.newCall(Request.Builder().url(url).header("User-Agent", "HuTubeTV").build()).execute().use { r ->
+            Net.client.newCall(Request.Builder().url(url).header("User-Agent", "HuPlayTV").build()).execute().use { r ->
                 if (r.code == 404) return@use emptyList<Segment>()
                 if (!r.isSuccessful) return@use null
                 val root = json.parseToJsonElement(r.body.string())

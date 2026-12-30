@@ -83,7 +83,7 @@ data class HistoryEntry(val video: VideoRef, val watchedAt: Long)
 @Serializable
 enum class ThemeChoice(val label: String) {
     NEON("Neon"),
-    DARK("Schlicht dunkel"),
+    DARK("Klassisch"),
 }
 
 @Serializable

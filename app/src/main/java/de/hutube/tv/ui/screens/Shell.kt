@@ -92,7 +92,7 @@ fun SideMenu(modifier: Modifier = Modifier) {
     ) {
         Image(
             painterResource(R.drawable.logo),
-            contentDescription = "HuTube TV",
+            contentDescription = "HuPlay TV",
             modifier = Modifier.padding(start = 6.dp, bottom = 18.dp).size(52.dp),
         )
         entries.forEach { e ->
@@ -182,7 +182,7 @@ fun UpdateDialog() {
             Text("Neue Version ${u.versionName}", color = p.text, style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(10.dp))
             Text(
-                u.notes.ifBlank { "Eine neue Version von HuTube TV ist verfügbar." }.take(600),
+                u.notes.ifBlank { "Eine neue Version von HuPlay TV ist verfügbar." }.take(600),
                 color = p.textSoft, style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(Modifier.height(20.dp))
@@ -201,7 +201,7 @@ fun UpdateDialog() {
                         TvButton("Jetzt installieren", primary = true, focusRequester = first) {
                             if (!Updater.canInstall(context)) {
                                 Updater.openInstallPermission(context)
-                                de.hutube.tv.ui.Toasts.show("Bitte „Apps aus unbekannten Quellen“ für HuTube TV erlauben und erneut versuchen.")
+                                de.hutube.tv.ui.Toasts.show("Bitte „Apps aus unbekannten Quellen“ für HuPlay TV erlauben und erneut versuchen.")
                             } else scope.launch { Updater.downloadAndInstall(context, u) }
                         }
                         TvButton("Später") { dismissed = true }
