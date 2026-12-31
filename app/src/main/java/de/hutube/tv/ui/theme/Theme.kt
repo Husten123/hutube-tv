@@ -25,7 +25,13 @@ data class Palette(
     val text: Color,
     val textSoft: Color,
     val line: Color,
-    /** Neon – wie das HuPlay-Neon-Icon: fast schwarzes Nachtblau, leuchtendes Blau mit Glühen. */
+    /** Neon: markierte Elemente glühen */
+    val glow: Boolean,
+) {
+    val accentBrush: Brush get() = Brush.verticalGradient(listOf(accentBright, accent))
+}
+
+/** Neon – wie das HuPlay-Neon-Icon: fast schwarzes Nachtblau, leuchtendes Blau mit Glühen. */
 val NeonPalette = Palette(
     bg = Color(0xFF03050F),
     surface = Color(0xFF070A18),
